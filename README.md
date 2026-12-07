@@ -4,7 +4,7 @@
 
 **一个可以快速查看云端模型api费用的插件，支持手动切换厂商，支持调节刷新频率。**
 
-[<img src="assets/panel.png" width="46.7%" alt="计费明细面板：余额 / 今日 / 近30天 / token 染色格，峰闲单价与倒计时，会话行，自动刷新药丸">](./assets/panel.png)
+<p align="center"><a href="./assets/panel.png"><img src="assets/panel.png" width="46.7%" alt="计费明细面板：余额 / 今日 / 近30天 / token 染色格，峰闲单价与倒计时，会话行，自动刷新药丸"></a></p>
 
 ## 安装
 
