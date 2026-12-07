@@ -475,6 +475,8 @@ const realFetch = globalThis.fetch;
 await acheck('路由集成：账号路线', async () => {
   resetAccountCache();
   globalThis.fetch = makeFetch();
+  // 每个路由用例自己的数据目录：settings.json 会互相漏（holidays 会把峰时判成闲时）。
+  process.env.DSH_HOME = fs.mkdtempSync(path.join(TMP, 'acct-'));
   try {
     const { ctx, routes } = fakeCtx(
       async () => ({ kind: 'grant', payload: { token: 'tok64' } }),
@@ -521,6 +523,7 @@ await acheck('路由集成：账号路线', async () => {
 await acheck('路由集成：回落 API Key 路线 + 上报记账', async () => {
   resetAccountCache();
   globalThis.fetch = makeFetch();
+  process.env.DSH_HOME = fs.mkdtempSync(path.join(TMP, 'key-'));
   try {
     const { ctx, routes } = fakeCtx(
       async () => undefined,
@@ -549,7 +552,8 @@ await acheck('路由集成：回落 API Key 路线 + 上报记账', async () => 
     const r2 = fakeRes();
     await get.handler(fakeReq('POST', '/api/dsh-api-costbar', { body: JSON.stringify({ sessions: sessions2, focused: 's1' }) }), r2);
     const j2 = JSON.parse(r2.body);
-    const expect = costOf('deepseek', 'deepseek-flash', { uncachedInputTokens: 1e6, cacheReadTokens: 0, outputTokens: 1e6 }, isPeak(Date.now()));
+    // 期望值取响应自己带的 peakNow：跨 9/12/14/18 点边界跑测试也不会一边峰一边闲。
+    const expect = costOf('deepseek', 'deepseek-flash', { uncachedInputTokens: 1e6, cacheReadTokens: 0, outputTokens: 1e6 }, j2.peakNow);
     assert.ok(Math.abs(j2.focused.cost - expect) < 1e-9, `本会话花费 ${j2.focused.cost} ≈ ${expect}`);
     assert.ok(j2.vendors.find((v) => v.id === 'deepseek').today.cost > 0, '今日有账');
     // 跨源挡掉
