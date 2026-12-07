@@ -154,6 +154,8 @@ check('isPeak 峰谷窗口', () => {
   assert.equal(isPeak(ms('2026-12-07T08:59:00+08:00')), false);
   assert.equal(isPeak(ms('2026-12-12T10:00:00+08:00')), false, '周六');
   assert.equal(isPeak(ms('2026-12-07T10:00:00+08:00'), ['2026-12-07']), false, '节假日覆盖');
+  assert.equal(isPeak(ms('2026-10-01T10:00:00+08:00')), false, '2026 国庆在内置表里');
+  assert.equal(isPeak(ms('2026-10-08T10:00:00+08:00')), true, '2026 国庆后的周四照常峰时');
 });
 check('nextSwitch 倒计时', () => {
   const a = nextSwitch(ms('2026-12-07T07:33:00+08:00'));
