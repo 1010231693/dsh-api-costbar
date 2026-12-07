@@ -276,6 +276,8 @@ await acheck('refreshPriceCache 失败沿用旧价', async () => {
   assert.equal(cache.vendors.deepseek.at, at, 'at 不动');
   assert.equal(cache.vendors.deepseek.lastError, 'shape');
   assert.ok(cache.vendors.deepseek.lastTry >= at, 'lastTry 记了本次尝试');
+  assert.equal(cache.date, '2026-12-07', '有一家失败就不盖章，下次读数再试');
+  assert.equal(priceFetchDue(cache, '2026-12-08'), true);
 });
 check('priceFetchDue 按北京日', () => {
   assert.equal(priceFetchDue({ date: '2026-12-06' }, '2026-12-07'), true);
